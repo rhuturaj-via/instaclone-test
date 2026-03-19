@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { formatDistanceToNow } from 'date-fns';
 import { Bookmark, Heart, MapPin, MessageCircle, Send, BadgeCheck } from 'lucide-react';
 
-export default function PostCard({ post, index }) {
+export default function PostCard({ post, index, onLike, onSave }) {
   return (
     <article className="overflow-hidden rounded-[28px] border border-white/10 bg-white/5 shadow-lg shadow-black/20">
       <div className="flex items-center gap-3 p-4">
@@ -30,6 +30,7 @@ export default function PostCard({ post, index }) {
                 key={iconIndex}
                 type="button"
                 aria-label="Post action"
+                onClick={Icon === Heart ? () => onLike(post.id) : undefined}
                 className={clsx(
                   'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition',
                   Icon === Heart && post.likedByUser ? 'bg-coral-500/20 text-coral-300' : 'bg-white/5 text-white hover:bg-white/10'
@@ -42,6 +43,7 @@ export default function PostCard({ post, index }) {
           <button
             type="button"
             aria-label="Save post"
+            onClick={() => onSave(post.id)}
             className={clsx(
               'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full transition',
               post.savedByUser ? 'bg-plum-500/20 text-plum-300' : 'bg-white/5 text-white hover:bg-white/10'
