@@ -30,6 +30,67 @@ export default function App() {
     loadFeed();
   }, []);
 
+  const updatePostInFeed = (updatedPost) => {
+    setFeed((current) => ({
+      ...current,
+      posts: current.posts.map((post) => (post.id === updatedPost.id ? updatedPost : post)),
+      stats: {
+        ...current.stats,
+        engagement: current.posts.reduce((sum, post) => {
+          const item = post.id === updatedPost.id ? updatedPost : post;
+          return sum + item.likes + item.comments;
+        }, 0),
+      },
+    }));
+  };
+
+  const handleLike = async (postId) => {
+    const previous = feed;
+    setFeed((current) => ({
+      ...current,
+      posts: current.posts.map((post) =>
+        post.id === postId
+          ? {
+              ...post,
+              likedByUser: !post.likedByUser,
+              likes: post.likes + (post.likedByUser ? -1 : 1),
+            }
+          : post
+      ),
+    }));
+
+    try {
+      const { data } = await axios.post(`/api/posts/${postId}/like`);
+      updatePostInFeed(data);
+    } catch (err) {
+      setFeed(previous);
+      setError('Could not update your like right now.');
+    }
+  };
+
+  const handleSave = async (postId) => {
+    const previous = feed;
+    setFeed((current) => ({
+      ...current,
+      posts: current.posts.map((post) =>
+        post.id === postId
+          ? {
+              ...post,
+              savedByUser: !post.savedByUser,
+            }
+          : post
+      ),
+    }));
+
+    try {
+      const { data } = await axios.post(`/api/posts/${postId}/save`);
+      updatePostInFeed(data);
+    } catch (err) {
+      setFeed(previous);
+      setError('Could not save this post right now.');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-ink-950 pb-24 md:pb-10">
       <TopBar />
@@ -98,7 +159,7 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.08, duration: 0.35 }}
                   >
-                    <PostCard post={post} index={index} />
+                    <PostCard post={post} index={index} onLike={handleLike} onSave={handleSave} />
                   </motion.div>
                 ))}
               </div>
