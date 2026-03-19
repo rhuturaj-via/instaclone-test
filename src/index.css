@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  @apply bg-ink-950 text-white font-sans;
+  @apply bg-ink-50 text-ink-900 font-sans;
 }
 
 #root {

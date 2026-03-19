@@ -4,7 +4,6 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 const app = express();
-const port = process.env.PORT || 3001;
 
 app.use(cors());
 app.use(express.json());
@@ -15,25 +14,36 @@ app.get('/api/health', (req, res) => {
 
 app.get('/api/feed', async (req, res) => {
   try {
-    const [stories, posts, profile] = await Promise.all([
+    const [stories, posts, profile, suggestions] = await Promise.all([
       prisma.story.findMany({
         include: { user: true },
         orderBy: { createdAt: 'desc' },
       }),
       prisma.post.findMany({
-        include: { user: true },
+        include: {
+          user: true,
+          comments: {
+            orderBy: { createdAt: 'asc' },
+            take: 2,
+          },
+        },
         orderBy: { createdAt: 'desc' },
       }),
       prisma.user.findFirst({ where: { username: 'lina.studio' } }),
+      prisma.user.findMany({
+        where: { username: { not: 'lina.studio' } },
+        take: 3,
+        orderBy: { followers: 'desc' },
+      }),
     ]);
 
     const stats = {
       posts: await prisma.post.count(),
       creators: await prisma.user.count(),
-      engagement: posts.reduce((sum, post) => sum + post.likes + post.comments, 0),
+      engagement: posts.reduce((sum, post) => sum + post.likes + post.commentsCount, 0),
     };
 
-    res.json({ stories, posts, profile, stats });
+    res.json({ stories, posts, profile, suggestions, stats });
   } catch (error) {
     console.error('Feed error:', error.message);
     res.status(500).json({ error: 'Unable to load feed.' });
@@ -43,47 +53,43 @@ app.get('/api/feed', async (req, res) => {
 app.post('/api/posts/:id/like', async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const existing = await prisma.post.findUnique({ where: { id } });
-
-    if (!existing) {
-      return res.status(404).json({ error: 'Post not found.' });
-    }
-
     const post = await prisma.post.update({
       where: { id },
-      data: {
-        likes: { increment: existing.likedByUser ? -1 : 1 },
-        likedByUser: !existing.likedByUser,
-      },
-      include: { user: true },
+      data: { likes: { increment: 1 } },
     });
-
     res.json(post);
   } catch (error) {
     console.error('Like error:', error.message);
-    res.status(500).json({ error: 'Unable to update like.' });
+    res.status(500).json({ error: 'Unable to like post.' });
   }
 });
 
-app.post('/api/posts/:id/save', async (req, res) => {
+app.post('/api/posts/:id/comments', async (req, res) => {
   try {
     const id = Number(req.params.id);
-    const existing = await prisma.post.findUnique({ where: { id } });
+    const { username, text } = req.body;
 
-    if (!existing) {
-      return res.status(404).json({ error: 'Post not found.' });
+    if (!username || !text) {
+      return res.status(400).json({ error: 'username and text are required.' });
     }
 
-    const post = await prisma.post.update({
-      where: { id },
-      data: { savedByUser: !existing.savedByUser },
-      include: { user: true },
+    const comment = await prisma.comment.create({
+      data: {
+        postId: id,
+        username,
+        text,
+      },
     });
 
-    res.json(post);
+    await prisma.post.update({
+      where: { id },
+      data: { commentsCount: { increment: 1 } },
+    });
+
+    return res.status(201).json(comment);
   } catch (error) {
-    console.error('Save error:', error.message);
-    res.status(500).json({ error: 'Unable to update save.' });
+    console.error('Comment error:', error.message);
+    return res.status(500).json({ error: 'Unable to add comment.' });
   }
 });
 
@@ -91,6 +97,6 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-app.listen(port, () => {
-  console.log(`Server listening on ${port}`);
+app.listen(process.env.PORT || 3001, () => {
+  console.log('Server listening on port 3001');
 });

@@ -3,41 +3,34 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      colors: {
+        brand: {
+          50: '#fff1f7',
+          100: '#ffe4f0',
+          500: '#ff2d7a',
+          600: '#e61f68',
+          700: '#b91551',
+        },
+        accent: {
+          100: '#efe9ff',
+          500: '#7c4dff',
+          600: '#6938ef',
+        },
+        ink: {
+          50: '#f7f7fb',
+          100: '#efeff6',
+          500: '#6b6f80',
+          700: '#2a2d3a',
+          900: '#171923',
+        },
+      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
-      colors: {
-        ink: {
-          950: '#09090f',
-          900: '#11111a',
-          800: '#1a1b27',
-          700: '#26283a',
-        },
-        plum: {
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-        },
-        coral: {
-          300: '#fda4af',
-          400: '#fb7185',
-          500: '#f43f5e',
-          600: '#e11d48',
-        },
-        gold: {
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
-        },
-      },
       boxShadow: {
-        glow: '0 20px 60px rgba(168, 85, 247, 0.25)',
-      },
-      backgroundImage: {
-        'hero-glow': 'radial-gradient(circle at top, rgba(168,85,247,0.35), transparent 45%), radial-gradient(circle at 80% 20%, rgba(244,63,94,0.25), transparent 30%)',
+        glow: '0 20px 60px rgba(255, 45, 122, 0.18)',
       },
     },
   },
   plugins: [],
-}
+};

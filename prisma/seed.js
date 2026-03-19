@@ -1,130 +1,97 @@
 import { PrismaClient } from '@prisma/client';
-import { subHours, subMinutes } from 'date-fns';
 
 const prisma = new PrismaClient();
 
 const users = [
   {
     username: 'lina.studio',
-    fullName: 'Lina Ortega',
-    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
-    bio: 'Creative director chasing neon nights and quiet mornings.',
+    fullName: 'Lina Mercer',
+    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+    bio: 'Creative director chasing color, coffee, and city light.',
     verified: true,
+    followers: 12840,
+    following: 412,
+    postsCount: 148,
   },
   {
-    username: 'marco.moves',
-    fullName: 'Marco Ellis',
-    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-    bio: 'Street photographer. Coffee first, shutter second.',
+    username: 'miles.nomad',
+    fullName: 'Miles Ortega',
+    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
+    bio: 'Travel filmmaker. Weekend hikes, weekday edits.',
     verified: false,
+    followers: 8421,
+    following: 289,
+    postsCount: 96,
   },
   {
-    username: 'sora.travels',
-    fullName: 'Sora Bennett',
-    avatarUrl: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=300&q=80',
-    bio: 'Collecting skylines, playlists, and tiny food spots.',
+    username: 'noor.eats',
+    fullName: 'Noor Rahman',
+    avatarUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+    bio: 'Documenting beautiful plates and neighborhood gems.',
     verified: true,
+    followers: 22110,
+    following: 530,
+    postsCount: 203,
   },
   {
-    username: 'noah.fit',
-    fullName: 'Noah Carter',
-    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80',
-    bio: 'Training hard. Sharing routines that actually stick.',
+    username: 'kai.moves',
+    fullName: 'Kai Bennett',
+    avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80',
+    bio: 'Movement coach. Sunrise runs and mindful routines.',
     verified: false,
-  },
-  {
-    username: 'maya.eats',
-    fullName: 'Maya Chen',
-    avatarUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80',
-    bio: 'Late-night recipes and city brunch maps.',
-    verified: false,
-  },
-];
-
-const stories = [
-  {
-    username: 'lina.studio',
-    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
-    caption: 'Wardrobe test before tonight’s rooftop set.',
-  },
-  {
-    username: 'marco.moves',
-    imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
-    caption: 'Golden hour hit different downtown.',
-  },
-  {
-    username: 'sora.travels',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
-    caption: 'Ocean air and zero notifications.',
-  },
-  {
-    username: 'maya.eats',
-    imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
-    caption: 'Testing a cardamom cold brew recipe.',
-  },
+    followers: 6740,
+    following: 188,
+    postsCount: 74,
+  }
 ];
 
 const posts = [
   {
     username: 'lina.studio',
-    imageUrl: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Built a whole mood board around chrome textures, soft flash, and plum tones. Tonight’s campaign shoot is going to be unreal.',
+    imageUrl: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Golden hour on Mercer Street. Saving this palette for the next campaign ✨',
     location: 'SoHo, New York',
-    likes: 1842,
-    comments: 126,
-    likedByUser: true,
-    savedByUser: false,
-    createdAt: subMinutes(new Date(), 42),
+    likes: 2481,
+    comments: [
+      { username: 'miles.nomad', text: 'That light is unreal.' },
+      { username: 'noor.eats', text: 'Magazine cover energy.' }
+    ]
   },
   {
-    username: 'marco.moves',
-    imageUrl: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Rain on the pavement, reflections everywhere, and one perfect frame after twenty misses.',
-    location: 'Chicago Riverwalk',
-    likes: 932,
-    comments: 48,
-    likedByUser: false,
-    savedByUser: true,
-    createdAt: subHours(new Date(), 3),
+    username: 'miles.nomad',
+    imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Caught the first ferry out and found this quiet stretch before the city woke up.',
+    location: 'Lisbon, Portugal',
+    likes: 1934,
+    comments: [
+      { username: 'kai.moves', text: 'Need this reset.' },
+      { username: 'lina.studio', text: 'The framing is perfect.' }
+    ]
   },
   {
-    username: 'sora.travels',
-    imageUrl: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80',
-    caption: 'A sunrise swim, a tiny beach café, and a promise to stay offline for at least one afternoon.',
-    location: 'Byron Bay',
-    likes: 2640,
-    comments: 201,
-    likedByUser: true,
-    savedByUser: true,
-    createdAt: subHours(new Date(), 7),
-  },
-  {
-    username: 'noah.fit',
-    imageUrl: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Today’s circuit: sled pushes, kettlebell swings, and a brutal finisher. Saved the full routine in highlights.',
-    location: 'Brooklyn Strength Lab',
-    likes: 1187,
-    comments: 73,
-    likedByUser: false,
-    savedByUser: false,
-    createdAt: subHours(new Date(), 11),
-  },
-  {
-    username: 'maya.eats',
-    imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    caption: 'Found a candlelit pasta bar with handmade ricotta pillows and the kind of playlist you want to steal.',
-    location: 'North End, Boston',
-    likes: 1544,
-    comments: 89,
-    likedByUser: true,
-    savedByUser: false,
-    createdAt: subHours(new Date(), 18),
-  },
+    username: 'noor.eats',
+    imageUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Tonight’s special: charred citrus, handmade pasta, and the kind of table you stay at for hours.',
+    location: 'Brooklyn, New York',
+    likes: 3210,
+    comments: [
+      { username: 'lina.studio', text: 'I can smell this photo.' },
+      { username: 'miles.nomad', text: 'Adding to my list immediately.' }
+    ]
+  }
+];
+
+const stories = [
+  ['lina.studio', 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80'],
+  ['miles.nomad', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80'],
+  ['noor.eats', 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80'],
+  ['kai.moves', 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=400&q=80']
 ];
 
 async function main() {
-  await prisma.story.deleteMany();
+  await prisma.comment.deleteMany();
   await prisma.post.deleteMany();
+  await prisma.story.deleteMany();
   await prisma.user.deleteMany();
 
   const createdUsers = {};
@@ -133,29 +100,33 @@ async function main() {
     createdUsers[user.username] = await prisma.user.create({ data: user });
   }
 
-  for (const story of stories) {
+  for (const [username, imageUrl] of stories) {
     await prisma.story.create({
       data: {
-        userId: createdUsers[story.username].id,
-        imageUrl: story.imageUrl,
-        caption: story.caption,
+        userId: createdUsers[username].id,
+        imageUrl,
       },
     });
   }
 
   for (const post of posts) {
-    await prisma.post.create({
+    const createdPost = await prisma.post.create({
       data: {
         userId: createdUsers[post.username].id,
         imageUrl: post.imageUrl,
         caption: post.caption,
         location: post.location,
         likes: post.likes,
-        comments: post.comments,
-        likedByUser: post.likedByUser,
-        savedByUser: post.savedByUser,
-        createdAt: post.createdAt,
+        commentsCount: post.comments.length,
       },
+    });
+
+    await prisma.comment.createMany({
+      data: post.comments.map((comment) => ({
+        postId: createdPost.id,
+        username: comment.username,
+        text: comment.text,
+      })),
     });
   }
 }
