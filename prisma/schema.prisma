@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://user@localhost:5432/viadb?schema=public"
+}
+
+model User {
+  id          Int       @id @default(autoincrement())
+  username    String    @unique
+  fullName    String
+  avatarUrl   String
+  bio         String
+  verified    Boolean   @default(false)
+  followers   Int       @default(0)
+  following   Int       @default(0)
+  postsCount  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  posts       Post[]
+  stories     Story[]
+}
+
+model Story {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  imageUrl   String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id            Int       @id @default(autoincrement())
+  userId        Int
+  imageUrl      String
+  caption       String
+  location      String?
+  likes         Int       @default(0)
+  commentsCount Int       @default(0)
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments      Comment[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  username  String
+  text      String
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
